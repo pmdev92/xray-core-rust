@@ -95,7 +95,7 @@ impl XmuxSettings {
                 .h_max_request_times
                 .as_ref()
                 .map(|r| r.random() as i32)
-                .unwrap_or(DEFAULT_H_MAX_REUSABLE_SECS.random() as i32),
+                .unwrap_or(DEFAULT_H_MAX_REQUEST_TIMES.random() as i32),
             h_max_reusable_secs: c
                 .h_max_reusable_secs
                 .as_ref()

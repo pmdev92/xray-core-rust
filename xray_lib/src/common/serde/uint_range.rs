@@ -22,6 +22,23 @@ impl UIntRange {
         Self { min, max }
     }
 
+    fn parse(s: &str) -> Result<Self, String> {
+        let mut parts = s.split(['-', ':', '_', ',']);
+        let min = parts
+            .next()
+            .ok_or_else(|| "empty value".to_string())?
+            .trim()
+            .parse()
+            .map_err(|err: std::num::ParseIntError| err.to_string())?;
+        let max = match parts.next() {
+            Some(s) if !s.trim().is_empty() => {
+                Some(s.trim().parse().map_err(|err: std::num::ParseIntError| err.to_string())?)
+            }
+            _ => None,
+        };
+        Ok(Self { min, max })
+    }
+
     pub fn random(&self) -> usize {
         match self.max {
             Some(max) => rand::thread_rng().gen_range(self.min..=max),
@@ -44,20 +61,20 @@ impl<'de> Deserialize<'de> for UIntRange {
         D: Deserializer<'de>,
     {
         let s = String::deserialize(deserializer)?;
-        let mut parts = s.split(['-', ':', '_', ',']);
-        let min = parts
-            .next()
-            .ok_or_else(|| serde::de::Error::custom("empty value"))?
-            .trim()
-            .parse()
-            .map_err(serde::de::Error::custom)?;
-        let max = match parts.next() {
-            Some(s) if !s.trim().is_empty() => {
-                Some(s.trim().parse().map_err(serde::de::Error::custom)?)
-            }
-            _ => None,
-        };
-        Ok(Self { min, max })
+        Self::parse(&s).map_err(serde::de::Error::custom)
+    }
+}
+
+/// Deserialize `Option<UIntRange>`, treating an empty/whitespace string or null as `None`.
+pub fn deserialize_opt_uint_range<'de, D>(deserializer: D) -> Result<Option<UIntRange>, D::Error>
+where
+    D: Deserializer<'de>,
+{
+    let s = Option::<String>::deserialize(deserializer)?;
+    match s {
+        None => Ok(None),
+        Some(s) if s.trim().is_empty() => Ok(None),
+        Some(s) => UIntRange::parse(&s).map(Some).map_err(serde::de::Error::custom),
     }
 }
 
