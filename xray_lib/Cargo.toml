@@ -64,7 +64,8 @@ s2n-quic = { version = "=1.69.0", features = ["provider-tls-rustls", "unstable-p
 quinn = { version = "0.11.9", default-features = false, features = ["log", "platform-verifier", "aws-lc-rs", "runtime-tokio", "rustls-aws-lc-rs"] }
 h3-quinn = "0.0.10"
 h3 = "0.0.8"
-reality-tokio-rustls = { git = "https://github.com/pmdev92/reality-tokio-rustls.git", rev = "859502a987c0d108f37d1ab895e2691599ea2923" }
+reality-tokio-rustls = { git = "https://github.com/pmdev92/reality-tokio-rustls.git", rev = "a1141343288180e6713f9bbea87e3be294ddc7f8" }
+rustls_git = { package = "rustls", git = "https://github.com/pmdev92/reality-rustls.git", rev = "edb9c3f10749287df103c8090092534629c1796b", default-features = false, features = ["std", "aws_lc_rs", "prefer-post-quantum"] }
 reqwest = { version = "0.13.5", default-features = false, features = ["stream"] }
 hyper = { version = "1.8.1", features = ["full"] }
 hyper-util = { version = "0.1.18", features = ["full"] }

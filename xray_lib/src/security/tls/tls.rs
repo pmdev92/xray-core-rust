@@ -232,7 +232,7 @@ impl XraySecurity for TlsSecurityStream {
 
                 None => {
                     trace!("TLS ALPN selected: none");
-                    return true;
+                    return false;
                 }
             }
         }

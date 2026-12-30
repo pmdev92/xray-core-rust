@@ -256,7 +256,7 @@ impl XraySecurity for RealityXtlsSecurityStream {
 
             None => {
                 trace!("TLS ALPN selected: none");
-                return true;
+                return false;
             }
         }
 
