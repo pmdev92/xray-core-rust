@@ -2563,7 +2563,7 @@ dependencies = [
 [[package]]
 name = "reality-tokio-rustls"
 version = "0.26.4"
-source = "git+https://github.com/pmdev92/reality-tokio-rustls.git?rev=a1141343288180e6713f9bbea87e3be294ddc7f8#a1141343288180e6713f9bbea87e3be294ddc7f8"
+source = "git+https://github.com/pmdev92/reality-tokio-rustls.git?rev=b426862e1b55aa97b9c906582367fd8b5b068399#b426862e1b55aa97b9c906582367fd8b5b068399"
 dependencies = [
  "rustls 0.23.27",
  "tokio",
@@ -4690,7 +4690,6 @@ dependencies = [
  "reality-tokio-rustls",
  "regex",
  "reqwest",
- "rustls 0.23.27",
  "rustls 0.23.45",
  "rustls-pki-types",
  "s2n-codec",
